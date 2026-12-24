@@ -1,10 +1,12 @@
 #pragma once
-#include "viewInterface.h"
-#include "documentInterface.h"
-#include "modelsInterface.h"
 
-class Output : public OutputInterface {
+#include "iView.h"
+#include "iDocument.h"
+#include "iModels.h"
+#include <iostream>
+
+class View : public IView {
 public:
-    void printDocumentInfo(const DocumentInterface& doc) const override;
+    void printDocumentInfo(const IDocument& doc) const override;
     void printModelsInfo(int id, const std::string& type) const override;
 };

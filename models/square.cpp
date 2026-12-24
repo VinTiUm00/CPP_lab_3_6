@@ -1,5 +1,4 @@
 #include "square.h"
-#include <iostream>
 
 int Square::nextId = 1;
 
@@ -14,10 +13,9 @@ double Square::getSideLength() const {
 }
 
 std::string Square::GetType() const {
-    return "Square";
+    return std::string("Square");
 }
 
 void Square::draw() const {
-    // Dummy draw implementation
-    std::cout << "Drawing Square with side " << sideLength << std::endl;
+    // std::cout << "Drawing Square with side " << sideLength << std::endl;
 }

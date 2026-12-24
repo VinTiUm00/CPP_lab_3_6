@@ -1,8 +1,8 @@
 #pragma once
-#include "modelsInterface.h"
-#include <string>
 
-class Square : public ModelsInterface {
+#include "iModels.h"
+
+class Square : public IModels {
 public:
     Square(double sideLength);
     double getSideLength() const;

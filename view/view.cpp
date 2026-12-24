@@ -1,8 +1,6 @@
 #include "view.h"
-#include <iostream>
-#include <string>
 
-void Output::printDocumentInfo(const DocumentInterface& doc) const {
+void View::printDocumentInfo(const IDocument& doc) const {
     std::cout << "Document ID: " << doc.GetId() << std::endl;
     const auto& models = doc.getModels();
     std::cout << "Models count: " << models.size() << std::endl;
@@ -11,6 +9,6 @@ void Output::printDocumentInfo(const DocumentInterface& doc) const {
     }
 }
 
-void Output::printModelsInfo(int id, const std::string& type) const {
+void View::printModelsInfo(int id, const std::string& type) const {
     std::cout << "Model " << id << " of type " << type << " added." << std::endl;
 }

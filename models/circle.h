@@ -1,8 +1,8 @@
 #pragma once
-#include "modelsInterface.h"
-#include <string>
 
-class Circle : public ModelsInterface {
+#include "iModels.h"
+
+class Circle : public IModels {
 public:
     Circle(double radius);
     double getRadius() const;

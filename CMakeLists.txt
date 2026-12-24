@@ -44,7 +44,7 @@ set(SRC_FILES
     models/circle.cpp
     models/square.cpp
     models/document.cpp
-    controller/controller.cpp
+    controller/core.cpp
     view/view.cpp
 )
 

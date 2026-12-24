@@ -1,5 +1,4 @@
 #include "circle.h"
-#include <iostream>
 
 int Circle::nextId = 1;
 
@@ -14,10 +13,9 @@ double Circle::getRadius() const {
 }
 
 std::string Circle::GetType() const {
-    return "Circle";
+    return std::string("Circle");
 }
 
 void Circle::draw() const {
-    // Dummy draw implementation
-    std::cout << "Drawing Circle with radius " << radius << std::endl;
+    // std::cout << "Drawing Circle with radius " << radius << std::endl;
 }

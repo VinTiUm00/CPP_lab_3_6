@@ -1,53 +1,50 @@
-#include <iostream>
-#include <memory>
-#include "controller/controller.h"
-#include "controller/core.h"
-#include "view/view.h"
-#include "models/circle.h"
-#include "models/square.h"
+#include "core.h"
+#include "view.h"
+#include "circle.h"
+#include "square.h"
 
-std::shared_ptr<DocumentInterface> createDoc(const std::shared_ptr<CoreInterface>& core) {
+std::shared_ptr<IDocument> createDoc(const std::shared_ptr<ICore>& core) {
     std::cout << "\n>>> Initializing new canvas..." << std::endl;
     return core->createDocument();
 }
 
-std::shared_ptr<DocumentInterface> importDoc(const std::shared_ptr<CoreInterface>& core, const std::string& filename) {
+std::shared_ptr<IDocument> importDoc(const std::shared_ptr<ICore>& core, const std::string& filename) {
     std::cout << "\n>>> Importing file: " << filename << std::endl;
     return core->importDocument(filename);
 }
 
-void exportDoc(const std::shared_ptr<CoreInterface>& core,
-        const std::shared_ptr<DocumentInterface>& doc,
+void exportDoc(const std::shared_ptr<ICore>& core,
+        const std::shared_ptr<IDocument>& doc,
         const std::string& filename) {
     std::cout << "\n>>> Exporting to: " << filename << std::endl;
     core->exportDocument(doc, filename);
 }
 
-void addCirc(const std::shared_ptr<CoreInterface>& core,
-        const std::shared_ptr<DocumentInterface>& doc,
+void addCirc(const std::shared_ptr<ICore>& core,
+        const std::shared_ptr<IDocument>& doc,
         double radius) {
     std::cout << "\n>>> Adding Oval radius " << radius << std::endl;
     auto circ = std::make_shared<Circle>(radius);
     core->addModels(doc, circ);
 }
 
-void addRect(const std::shared_ptr<CoreInterface>& core,
-        const std::shared_ptr<DocumentInterface>& doc,
+void addRect(const std::shared_ptr<ICore>& core,
+        const std::shared_ptr<IDocument>& doc,
         double sideLength) {
     std::cout << "\n>>> Adding Rectangle side " << sideLength << std::endl;
     auto rect = std::make_shared<Square>(sideLength);
     core->addModels(doc, rect);
 }
 
-void deleteModel(const std::shared_ptr<CoreInterface>& core,
-        const std::shared_ptr<DocumentInterface>& doc,
+void deleteModel(const std::shared_ptr<ICore>& core,
+        const std::shared_ptr<IDocument>& doc,
         int primitiveId) {
     std::cout << "\n>>> Removing shape ID " << primitiveId << std::endl;
     core->deleteModels(doc, primitiveId);
 }
 
-void displayDoc(const std::shared_ptr<OutputInterface>& output,
-        const std::shared_ptr<DocumentInterface>& doc) {
+void displayDoc(const std::shared_ptr<IView>& output,
+        const std::shared_ptr<IDocument>& doc) {
     std::cout << "\n>>> Showing canvas content..." << std::endl;
     output->printDocumentInfo(*doc);
 }
@@ -58,8 +55,8 @@ int main(int argc, char** argv) {
     std::cout << "Architecture: MVC with polymorphism" << std::endl;
     std::cout << "=====================================" << std::endl;
 
-    auto output = std::make_shared<Output>();
-    auto core = std::make_shared<Core>(output);
+    auto view = std::make_shared<View>();
+    auto core = std::make_shared<Core>(view);
 
     std::cout << "\n--- 1: New Canvas ---" << std::endl;
     auto doc1 = createDoc(core);
@@ -70,13 +67,13 @@ int main(int argc, char** argv) {
     addRect(core, doc1, 4.0);
 
     std::cout << "\n--- 3: Display Canvas ---" << std::endl;
-    displayDoc(output, doc1);
+    displayDoc(view, doc1);
 
     std::cout << "\n--- 4: Delete Shape ---" << std::endl;
     deleteModel(core, doc1, 1);
 
     std::cout << "\n--- 5: Canvas after removal ---" << std::endl;
-    displayDoc(output, doc1);
+    displayDoc(view, doc1);
 
     std::cout << "\n--- 6: Export Canvas ---" << std::endl;
     exportDoc(core, doc1, "canvas1.doc");
@@ -87,7 +84,7 @@ int main(int argc, char** argv) {
     addCirc(core, doc2, 2.5);
 
     std::cout << "\n--- 8: Show second Canvas ---" << std::endl;
-    displayDoc(output, doc2);
+    displayDoc(view, doc2);
 
     std::cout << "\n--- 9: Import Canvas ---" << std::endl;
     auto doc3 = importDoc(core, "existing_document.doc");
